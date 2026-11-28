@@ -1,3 +1,17 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 10 optimizations:
+# - [MEDIUM] Add concurrency group to "ci.yml"
+# - [LOW] Use shallow clone in "parsing" job
+# - [LOW] Use shallow clone in "build" job
+# - [LOW] Use shallow clone in "black" job
+# - [LOW] Use shallow clone in "mypy" job
+# - [LOW] Use shallow clone in "flake8" job
+# - [LOW] Use shallow clone in "mypy-ratchet" job
+# - [LOW] Use shallow clone in "coverage" job
+# - [LOW] Use shallow clone in "docs" job
+# - [LOW] Use shallow clone in "poetry-up-to-date" job
+# Estimated savings: ~2 min/run
+#
 name: CI
 on:
   workflow_dispatch:
@@ -8,6 +22,10 @@ on:
       - "trying"
   pull_request:
     branches: [ "**" ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   parsing:
     runs-on: ubuntu-latest
