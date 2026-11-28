@@ -8,9 +8,13 @@ on:
       - "trying"
   pull_request:
     branches: [ "**" ]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   parsing:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -24,6 +28,7 @@ jobs:
         run: './ci/check-nix-files.sh'
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -37,6 +42,7 @@ jobs:
         run: 'nix-build'
   black:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -50,6 +56,7 @@ jobs:
         run: './ci/check-formatting.sh'
   mypy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -63,6 +70,7 @@ jobs:
         run: './ci/check-mypy.sh'
   flake8:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -76,6 +84,7 @@ jobs:
         run: './ci/check-flake8.sh'
   mypy-ratchet:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -89,6 +98,7 @@ jobs:
         run: './ci/mypy-ratchet.sh'
   coverage:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -104,6 +114,7 @@ jobs:
           NIX_PATH: "nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz"
   docs:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -120,6 +131,7 @@ jobs:
         run: 'nix-build -A docs.x86_64-linux'
   poetry-up-to-date:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v2
